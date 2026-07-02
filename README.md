@@ -1,33 +1,34 @@
 # 🤖 Redrob AI Ranker
 
-An AI-powered candidate ranking system developed for the **Redrob AI Hiring Challenge**. The project intelligently ranks candidates for a given job description using a hybrid scoring approach that combines semantic similarity, rule-based evaluation, behavioral analysis, consistency checks, and feature engineering.
+> An AI-powered candidate ranking system developed for the **Redrob AI Hiring Challenge**. The system intelligently ranks candidates for a given job description using a hybrid AI scoring pipeline that combines semantic similarity, rule-based evaluation, behavioral analysis, consistency checks, and feature engineering.
 
 ---
 
-## 📌 Overview
+# 📌 Overview
 
-Recruiters often spend hours manually screening resumes. This project automates that process by ranking candidates based on their relevance to a job description.
+Recruiters often spend hours manually screening resumes. This project automates that process by ranking candidates according to their relevance to a given job description.
 
-The ranking engine combines Natural Language Processing (NLP) with domain-specific heuristics to generate an explainable score for every candidate.
-
----
-
-## ✨ Features
-
-- Semantic similarity using Sentence Transformers
-- Hybrid AI + Rule-Based Ranking
-- Feature Engineering
-- Behavioral Analysis
-- Consistency Analysis
-- Recruiter Signal Integration
-- Explainable Rankings
-- CSV Submission Generator
-- Modular Architecture
-- Tested Components
+The system leverages Natural Language Processing (NLP), feature engineering, and explainable AI techniques to produce an accurate, transparent, and reproducible ranking of candidates.
 
 ---
 
-## 🏗 Project Architecture
+# ✨ Features
+
+- ✅ Semantic Similarity using Sentence Transformers
+- ✅ Hybrid AI + Rule-Based Ranking
+- ✅ Feature Engineering
+- ✅ Behavioral Analysis
+- ✅ Consistency Analysis
+- ✅ Recruiter Signal Integration
+- ✅ Explainable Candidate Ranking
+- ✅ Submission CSV Generator
+- ✅ Modular Architecture
+- ✅ Unit Tests
+- ✅ Production-ready Project Structure
+
+---
+
+# 🏗 Project Architecture
 
 ```
 Job Description
@@ -62,112 +63,149 @@ Ranker
 Reason Generator
         │
         ▼
+Submission Generator
+        │
+        ▼
 submission.csv
 ```
 
 ---
 
-## 📂 Project Structure
+# 📂 Project Structure
 
 ```
 Redrob-AI-Ranker/
 │
 ├── core/
-│   ├── semantic_engine.py
-│   ├── rule_engine.py
 │   ├── behavior_engine.py
 │   ├── consistency_engine.py
-│   ├── hybrid_scorer.py
-│   ├── ranker.py
-│   ├── loader.py
-│   ├── job_parser.py
+│   ├── embedding_cache.py
 │   ├── feature_engineering.py
+│   ├── hybrid_scorer.py
+│   ├── job_parser.py
+│   ├── loader.py
+│   ├── ranker.py
 │   ├── reason_generator.py
+│   ├── rule_engine.py
+│   ├── semantic_engine.py
 │   └── submission_generator.py
 │
+├── data/
 ├── models/
-│
+├── outputs/
 ├── submission/
-│
 ├── tests/
-│
 ├── ui/
-│
 ├── utils/
 │
-├── outputs/
-│
-├── data/
-│
+├── app.py
 ├── main.py
 ├── config.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-## 🧠 Ranking Pipeline
+# 📁 Dataset
 
-The final candidate score is computed using a weighted hybrid scoring model.
+This project **does not include the competition dataset** due to its size.
+
+Before running the project, create a **`data/`** directory (if it does not already exist) and place the following files inside it:
+
+```
+data/
+├── candidates.jsonl
+└── sample_submission.csv
+```
+
+Where:
+
+- **`candidates.jsonl`** → Candidate dataset provided by the competition.
+- **`sample_submission.csv`** → Sample submission format provided by the organizers.
+
+> **Note:** These files are intentionally excluded from the GitHub repository via `.gitignore`.
+
+---
+
+# 🧠 Ranking Pipeline
+
+The final candidate score is computed using a hybrid scoring model.
 
 ```
 Final Score =
-40% Semantic Similarity
-20% Rule Engine
+45% Semantic Similarity
+25% Rule Engine
 15% Behavioral Analysis
-15% Consistency Analysis
-10% Feature Bonus
+10% Consistency Analysis
+ 5% Feature Bonus
 ```
 
-The score is normalized before generating the final submission.
+The resulting scores are normalized before generating the final submission.
 
 ---
 
-## 🔍 Scoring Components
+# 🔍 Scoring Components
 
-### Semantic Engine
-Uses Sentence Transformers to measure semantic similarity between the job description and candidate profile.
+## Semantic Engine
 
-### Rule Engine
+Uses Sentence Transformers to measure semantic similarity between the candidate profile and the job description.
+
+---
+
+## Rule Engine
+
 Evaluates:
-- Skills
+
+- Technical Skills
 - Experience
 - Education
 - Work Mode
 - Notice Period
 - Domain Match
 
-### Behavioral Engine
-Analyzes candidate behaviour using:
-- Recruiter response rate
-- GitHub activity
-- Open-to-work status
-- Profile views
-- Profile completeness
+---
 
-### Consistency Engine
-Detects inconsistencies between:
-- Skills
-- Experience
-- Career history
-- Recruiter signals
+## Behavioral Engine
 
-### Feature Engineering
-Creates structured ML-friendly features from candidate profiles.
+Analyzes candidate behavior using:
+
+- Recruiter Response Rate
+- GitHub Activity
+- Open-to-Work Status
+- Profile Views
+- Profile Completeness
 
 ---
 
-## 📊 Output
+## Consistency Engine
 
-The final submission contains:
+Checks consistency across:
+
+- Skills
+- Experience
+- Career History
+- Recruiter Signals
+
+---
+
+## Feature Engineering
+
+Transforms raw candidate data into structured features for downstream scoring.
+
+---
+
+# 📊 Output
+
+The generated submission contains:
 
 | Column | Description |
-|----------|-------------|
+|---------|-------------|
 | candidate_id | Candidate Identifier |
 | rank | Final Rank |
 | score | Normalized Confidence Score |
-| reasoning | Short explanation for the ranking |
+| reasoning | Short explanation of the ranking |
 
 Example:
 
@@ -177,21 +215,21 @@ Example:
 
 ---
 
-## ⚙ Installation
+# ⚙ Installation
 
-Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/dhanush290707/ai-recruiter-india-runs.git
 ```
 
-Move into the project
+Navigate into the project:
 
 ```bash
 cd ai-recruiter-india-runs
 ```
 
-Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -199,13 +237,15 @@ pip install -r requirements.txt
 
 ---
 
-## ▶ Running the Project
+# ▶ Running the Project
+
+Execute:
 
 ```bash
 python main.py
 ```
 
-The generated submission file will be available at
+The generated submission will be saved at:
 
 ```
 outputs/submission/submission.csv
@@ -213,9 +253,9 @@ outputs/submission/submission.csv
 
 ---
 
-## 🧪 Testing
+# 🧪 Running Tests
 
-Run any test individually:
+Example:
 
 ```bash
 python tests/test_ranker.py
@@ -229,30 +269,31 @@ python tests/test_submission_generator.py
 
 ---
 
-## 🛠 Technologies Used
+# 🛠 Technologies Used
 
 - Python
 - Sentence Transformers
 - PyTorch
-- scikit-learn
+- Scikit-learn
 - NumPy
 - Pandas
 - python-docx
 
 ---
 
-## 🚀 Future Improvements
+# 🚀 Future Improvements
 
-- GPU acceleration
-- Cross-encoder re-ranking
-- Resume parsing from PDF
-- Interactive recruiter dashboard
+- GPU Acceleration
+- Cross-Encoder Re-ranking
+- Resume Parsing from PDF
+- Interactive Recruiter Dashboard
 - REST API
-- Explainable AI visualizations
+- Explainable AI Visualizations
+- Multi-job Ranking Support
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
 **Dhanush Sai Pavan Battula**
 
@@ -260,6 +301,6 @@ Developed as part of the **Redrob AI Hiring Challenge**.
 
 ---
 
-## 📄 License
+# 📄 License
 
 This project is intended for educational and hackathon purposes.
