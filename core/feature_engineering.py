@@ -6,7 +6,7 @@ Feature Engineering Engine
 Converts Candidate objects into structured numerical
 features used by the scoring engines.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from dataclasses import dataclass

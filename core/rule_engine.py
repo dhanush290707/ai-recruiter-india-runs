@@ -6,7 +6,7 @@ Rule Based Scoring Engine
 Computes deterministic scores based on the explicit
 requirements mentioned in the Job Description.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from models.candidate_model import Candidate

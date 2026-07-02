@@ -6,7 +6,7 @@ Embedding Cache
 Caches candidate and job embeddings to avoid recomputing
 SentenceTransformer embeddings every run.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 import os

@@ -5,7 +5,7 @@ Reason Generator
 
 Generates short reasoning for the submission CSV.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from models.candidate_model import Candidate

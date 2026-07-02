@@ -5,7 +5,7 @@ Behavior Engine
 
 Scores candidate behaviour using Redrob signals.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from core.feature_engineering import CandidateFeatures

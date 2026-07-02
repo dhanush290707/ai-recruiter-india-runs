@@ -6,7 +6,7 @@ Hybrid Scoring Engine (Version 2)
 Combines Semantic, Rule, Behaviour, Consistency
 and Feature Bonus into one final score.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from core.semantic_engine import SemanticEngine

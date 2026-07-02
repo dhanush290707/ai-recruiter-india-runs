@@ -6,7 +6,7 @@ Job Description Parser
 Reads the job description DOCX and extracts structured
 requirements for the ranking engine.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 import re

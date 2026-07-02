@@ -5,7 +5,7 @@ Submission Generator
 
 Creates the final submission.csv file.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from pathlib import Path

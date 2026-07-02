@@ -5,7 +5,7 @@ Candidate Ranker
 
 Ranks all candidates for a given Job Description.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from typing import List

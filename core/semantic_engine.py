@@ -6,7 +6,7 @@ Semantic Matching Engine
 Computes semantic similarity between the Job Description
 and Candidate profiles using Sentence Transformers.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from sentence_transformers import SentenceTransformer

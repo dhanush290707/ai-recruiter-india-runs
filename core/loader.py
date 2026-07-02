@@ -6,7 +6,7 @@ Candidate Loader
 Loads the candidate dataset from JSONL and converts it
 into Candidate dataclass objects.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 import json

@@ -6,7 +6,7 @@ Explanation Engine
 Generates human-readable explanations for why a
 candidate received a particular score.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from core.feature_engineering import CandidateFeatures

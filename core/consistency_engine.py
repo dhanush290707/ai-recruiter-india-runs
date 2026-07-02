@@ -6,7 +6,7 @@ Consistency Engine
 Evaluates whether a candidate profile is internally
 consistent.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from core.feature_engineering import CandidateFeatures
