@@ -20,7 +20,19 @@ class ReasonGenerator:
 
     def generate(self, candidate: Candidate) -> str:
 
-        reasons = []
+        parts = []
+
+        # -------------------------------------------------
+        # Current / Most Recent Role
+        # -------------------------------------------------
+
+        if candidate.career_history:
+            latest_job = max(
+                candidate.career_history,
+                key=lambda x: x.start_date
+            )
+
+            parts.append(latest_job.title)
 
         # -------------------------------------------------
         # Experience
@@ -28,15 +40,18 @@ class ReasonGenerator:
 
         years = candidate.profile.years_of_experience
 
-        if years >= 8:
-            reasons.append("Senior Engineer")
-        elif years >= 4:
-            reasons.append("Experienced")
-        else:
-            reasons.append("Early Career")
+        parts.append(f"{years:.1f} yrs")
 
         # -------------------------------------------------
-        # Skills
+        # Profile Completion
+        # -------------------------------------------------
+
+        completion = candidate.redrob_signals.profile_completeness_score
+
+        parts.append(f"{int(completion)}% profile")
+
+        # -------------------------------------------------
+        # Important Skills
         # -------------------------------------------------
 
         skills = {
@@ -44,90 +59,45 @@ class ReasonGenerator:
             for skill in candidate.skills
         }
 
-        skill_map = {
+        priority = [
 
-            "python": "Python",
+            ("python", "Python"),
+            ("llm", "LLM"),
+            ("rag", "RAG"),
+            ("retrieval", "Retrieval"),
+            ("ranking", "Ranking"),
+            ("vector database", "Vector DB"),
+            ("faiss", "FAISS"),
+            ("pinecone", "Pinecone"),
+            ("milvus", "Milvus"),
+            ("weaviate", "Weaviate"),
 
-            "llm": "LLM",
-
-            "retrieval": "Retrieval",
-
-            "rag": "RAG",
-
-            "ranking": "Ranking",
-
-            "recommendation": "Recommendation",
-
-            "vector database": "Vector DB",
-
-            "faiss": "FAISS",
-
-            "pinecone": "Pinecone",
-
-            "weaviate": "Weaviate",
-
-            "milvus": "Milvus",
-
-            "embeddings": "Embeddings",
-
-        }
-
-        for keyword, label in skill_map.items():
-
-            if keyword in skills:
-
-                reasons.append(label)
-
-        # -------------------------------------------------
-        # Product Companies
-        # -------------------------------------------------
-
-        product_keywords = [
-            "google",
-            "amazon",
-            "microsoft",
-            "meta",
-            "netflix",
-            "apple",
-            "uber",
-            "atlassian",
-            "swiggy",
-            "zomato",
         ]
 
-        for job in candidate.career_history:
+        count = 0
 
-            company = job.company.lower()
+        for keyword, label in priority:
 
-            if any(k in company for k in product_keywords):
-                reasons.append("Product Company")
+            if keyword in skills:
+                parts.append(label)
+
+                count += 1
+
+            if count == 3:
                 break
-
-        # -------------------------------------------------
-        # Open to Work
-        # -------------------------------------------------
-
-        if candidate.redrob_signals.open_to_work_flag:
-            reasons.append("OpenToWork")
 
         # -------------------------------------------------
         # GitHub
         # -------------------------------------------------
 
         if candidate.redrob_signals.github_activity_score >= 8:
-            reasons.append("GitHub")
+            parts.append("GitHub")
 
         # -------------------------------------------------
-        # Remove duplicates
+        # Open To Work
         # -------------------------------------------------
 
-        unique = []
+        if candidate.redrob_signals.open_to_work_flag:
+            parts.append("OpenToWork")
 
-        for item in reasons:
-            if item not in unique:
-                unique.append(item)
-
-        # Keep only the first 5 reasons
-        unique = unique[:5]
-
-        return "; ".join(unique)
+        return "; ".join(parts)
