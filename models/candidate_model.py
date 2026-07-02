@@ -6,7 +6,7 @@ Candidate Data Models
 Represents the Redrob candidate schema using Python
 dataclasses.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 from dataclasses import dataclass, field
