@@ -60,7 +60,7 @@ def main():
 
     results = ranker.rank(
 
-        candidates,
+        candidates[:1000],
 
         job,
 

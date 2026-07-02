@@ -56,10 +56,7 @@ class SubmissionGenerator:
                 normalized_score = 1.0000
             else:
                 normalized_score = round(
-
-                    (candidate["final_score"] - min_score)
-                    /
-                    (max_score - min_score),
+                    candidate["final_score"] / max_score,
                     4
                 )
 
