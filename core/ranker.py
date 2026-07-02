@@ -61,6 +61,8 @@ class Ranker:
                 semantic_score
             )
 
+            result["candidate"] = candidate
+
             results.append(result)
 
         logger.info("Sorting candidates...")
