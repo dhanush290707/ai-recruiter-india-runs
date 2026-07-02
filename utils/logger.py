@@ -6,7 +6,7 @@ Project Logger
 Centralized logging configuration for the Redrob AI
 Candidate Ranking System.
 
-Author: Team Redrob
+Author: Team DAGR
 """
 
 import logging

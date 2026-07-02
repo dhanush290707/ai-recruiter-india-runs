@@ -5,7 +5,7 @@ Redrob AI Ranker - Configuration
 
 Central configuration file for the entire project.
 
-Author : Team Redrob
+Author : Team DAGR
 """
 
 from pathlib import Path
